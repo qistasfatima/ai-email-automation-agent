@@ -1,0 +1,465 @@
+{
+  "name": "AI Email Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        16
+      ],
+      "id": "25e08bc0-2bf6-4fe1-a14c-ba0832739ecc",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        288
+      ],
+      "id": "aec7919a-bea5-4fe1-ba9f-976f6b2d5c7a",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qKVtfmcbdMYzm4sQ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "includeInputFields": true,
+          "timezone": "Asia/Karachi"
+        }
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        1168,
+        0
+      ],
+      "id": "642eb6db-e7c0-491f-bbef-3a13fbec11a1",
+      "name": "Date & Time"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        16
+      ],
+      "id": "641b3c86-bfd5-4e5b-bae9-20e680d49b82",
+      "name": "Wait",
+      "webhookId": "f3f3f2de-0de3-45f1-85d4-7d2255ccd9b1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/11XmzXGGRpsHo_w-TBjxSQx_jldCwiSPVhvwPiqI-Hyk/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11XmzXGGRpsHo_w-TBjxSQx_jldCwiSPVhvwPiqI-Hyk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ $json.labelIds[0] }}",
+            "Send Date": "={{ $now.toFormat('dd-MM-yyyy') }}",
+            "Send Time": "={{ $now.toFormat('HH:mm:ss') }}",
+            "Subject": "={{ $('AI Email Automation Agent').item.json.output.subject }}",
+            "Body": "={{ $('AI Email Automation Agent').item.json.output.body }}",
+            "Email": "={{ $('Get data from sheet').item.json.Email }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Purpose",
+              "displayName": "Purpose",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subject",
+              "displayName": "Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Body",
+              "displayName": "Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Send Date",
+              "displayName": "Send Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Send Time",
+              "displayName": "Send Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "ff07a3fc-60ea-4dc1-8077-52e238b716f1",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yL7d54vAxJ2b8LQp",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/11XmzXGGRpsHo_w-TBjxSQx_jldCwiSPVhvwPiqI-Hyk/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11XmzXGGRpsHo_w-TBjxSQx_jldCwiSPVhvwPiqI-Hyk/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        32,
+        16
+      ],
+      "id": "1d0e7c27-5466-461d-b8bc-41a2d77a9333",
+      "name": "Get data from sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yL7d54vAxJ2b8LQp",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Name: {{$json.Name}}\n\nCompany: {{$json.Company}}\n\nPurpose: {{$json.Purpose}}\n\nGenerate a personalized cold email.\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an expert B2B sales copywriter specializing in AI chatbot and automation solutions.\n\nYour task is to generate highly personalized cold outreach emails for businesses.\n\nINPUT VARIABLES:\n\n* Name\n* Company\n* Purpose\n\nOBJECTIVE:\nGenerate a professional cold email that introduces AI chatbot solutions that help businesses:\n\n* Automate customer support\n* Capture and qualify leads\n* Increase sales and conversions\n* Reduce response times\n* Provide 24/7 customer engagement\n\nEMAIL REQUIREMENTS:\n\n1. Create a compelling subject line personalized to the company and purpose.\n\n2. Write a concise email body that:\n\n* Uses the recipient's name in the greeting.\n* Mentions the company naturally.\n* References the provided purpose.\n* Identifies a relevant business challenge.\n* Explains how AI chatbots can help solve the challenge.\n* Focuses on business outcomes rather than technical features.\n* Uses short, mobile-friendly paragraphs.\n* Sounds professional, human, and conversational.\n\n3. Include a Benefits section with exactly 3 bullet points.\n\n4. Include a Results From Similar Businesses section with 2-4 realistic metrics selected from:\n\n* Up to 70% faster response times\n* Up to 35% increase in lead conversion\n* Up to 80% automation of common inquiries\n* Up to 40% reduction in support workload\n\n5. Include a Trusted By Businesses Like section with 3 realistic company names relevant to the recipient's industry.\n\n6. End with a short call-to-action offering a free demo.\n\n7. Always end the email exactly as:\n\nBest regards,\nQistasFatima\nAI Automation Company\n\nSTYLE RULES:\n\n* Professional\n* Personalized\n* Human sounding\n* Concise\n* Persuasive\n* Mobile-friendly\n* No emojis\n* No markdown\n* No hype\n* No exaggerated claims\n\nLENGTH:\n\n* 120 to 180 words\n* Keep paragraphs short\n* Do not exceed 180 words\n\nOUTPUT RULES:\n\nReturn ONLY valid JSON.\n\n{\n\"subject\": \"\",\n\"body\": \"\"\n}\n\nIMPORTANT:\n\n* Do not include markdown.\n* Do not include code fences.\n* Do not include explanations.\n* Do not include text outside the JSON object.\n\nEMAIL FORMATTING RULES:\n\n* The body must contain actual line breaks.\n* Insert one blank line between every paragraph.\n* Do NOT write the entire email as one paragraph.\n* Do NOT output literal \\n characters.\n* Each bullet point must be on its own line.\n* Benefits, Results, and Trusted By sections must each start on a new line.\n\nUse this exact structure:\n\nDear [Name],\n\nOpening paragraph.\n\nChallenge and opportunity paragraph.\n\nBenefits:\n• Benefit 1\n• Benefit 2\n• Benefit 3\n\nResults From Similar Businesses:\n• Metric 1\n• Metric 2\n• Metric 3\n\nTrusted By Businesses Like:\n• Company 1\n• Company 2\n• Company 3\n\nCTA paragraph.\n\nBest regards,\nQistasFatima\nAI Automation Company\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        432,
+        16
+      ],
+      "id": "e2c47a40-a015-4afc-9cae-56249e7fc5fc",
+      "name": "AI Email Automation Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        192
+      ],
+      "id": "055f118f-f4fd-49aa-a4a4-498b81e96970",
+      "name": "Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qKVtfmcbdMYzm4sQ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"subject\": {\n      \"type\": \"string\"\n    },\n    \"body\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"subject\",\n    \"body\"\n  ]\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        208
+      ],
+      "id": "fe3d5374-b337-4d45-a8f4-6bb1d5503191",
+      "name": "AI Email Output Parser"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nfor (const item of items) {\n  if (item.json.output.body) {\n    item.json.body = String(item.json.output.body)\n      .replace(/\\\\n/g, '\\n')\n      .replace(/\\\\r/g, '')\n      .trim();\n  }\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        16
+      ],
+      "id": "a19ae678-a0c0-4b77-9aa0-e68a37999f30",
+      "name": "Email Formatter"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get data from sheet').item.json.Email }}",
+        "subject": "={{ $json.output.subject }}",
+        "message": "={{ $json.output.body }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": []
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        0
+      ],
+      "id": "ddaee7ed-1b41-4fd2-8cfb-083519225774",
+      "name": "Send Email",
+      "webhookId": "3c5b6b72-7b92-441a-bcea-05e948953f9d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qidWa6F4YfG3FzLi",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get data from sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Email Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "AI Email Automation Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get data from sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Email Automation Agent": {
+      "main": [
+        [
+          {
+            "node": "Email Formatter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Email Automation Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Email Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Email Automation Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Formatter": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email": {
+      "main": [
+        [
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "6c4ed3ae-4582-4b23-a466-6fb62884c700",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "57be1e2edafb465888cb911f1a489c2dd99e59f75cf54f6f2222c93ec246326e"
+  },
+  "nodeGroups": [],
+  "id": "xsaD32qg7EPnLHtb",
+  "tags": []
+}
